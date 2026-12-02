@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-use crate::{Blockchain, Mempool, Transaction, TxStatus};
+use crate::{Blockchain, Mempool, Transaction, mempool::TxStatus};
 
 // co-ordinator that validates submitted txs, and triggers mempool's state transitions
 pub struct Node {
