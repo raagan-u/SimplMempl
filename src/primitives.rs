@@ -5,6 +5,10 @@ pub struct PriorityQueue<T> {
 }
 
 impl<T: PartialOrd + Clone> PriorityQueue<T> {
+    pub fn new() -> Self {
+        PriorityQueue { inner: Vec::new() }
+    }
+    
     pub fn insert(&mut self, element : T) {
         self.inner.push(element);
         self.sift_up();

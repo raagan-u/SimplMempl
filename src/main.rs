@@ -1,33 +1,10 @@
-use crate::{mempool::Mempool, node::{Node, ValidatorPipeline}};
+use crate::{blockchain::Blockchain, mempool::Mempool, node::{Node, ValidatorPipeline}, primitives::PriorityQueue, transaction::Transaction};
 
 mod node;
 mod mempool;
 mod primitives;
-
-#[derive(Debug, Clone)]
-pub struct Transaction {
-    id: String,
-    fee: u64,
-    weight: u64
-}
-
-
-pub const GENESIS: &str = "GENESIS_BLOCK";
-
-pub struct Block {
-    hash: String,
-    parent_block_hash: String
-}
-
-pub struct Blockchain {
-    blocks: Vec<Block>
-}
-
-impl Blockchain {
-    pub fn new() -> Blockchain {
-        Self { blocks: vec![]}
-    }
-}
+mod blockchain;
+mod transaction;
 
 fn main() {
     println!("[+] Initializing SimplMempl......");
@@ -46,8 +23,11 @@ fn main() {
 
     println!("[+] creating non empty id tx expecting rejection");
     let empty_tx = Transaction{ id: "tx1234".to_string(), fee: 0, weight: 0};
-    let submission_result = node.submit_tx(empty_tx);
+    let submission_result = node.submit_tx(empty_tx.clone());
     println!("submission result {:#?}", submission_result);
 
     println!("{:#?}", node.tx_status("tx1234"));
+
+    let mut queue: PriorityQueue<Transaction> = PriorityQueue::new();
+    queue.insert(empty_tx);
 }

@@ -1,4 +1,4 @@
-use crate::Transaction;
+use crate::transaction::Transaction;
 
 #[derive(Debug, Clone)]
 pub struct Mempool {
