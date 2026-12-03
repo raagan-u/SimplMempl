@@ -2,12 +2,14 @@ use crate::transaction::Transaction;
 
 #[derive(Debug, Clone)]
 pub struct Mempool {
-    accepted_txs: Vec<Transaction>
+    accepted_txs: Vec<Transaction>,
 }
 
 impl Mempool {
     pub fn new() -> Mempool {
-        Self {accepted_txs: Vec::new()}
+        Self {
+            accepted_txs: Vec::new(),
+        }
     }
 
     pub fn submit_tx(&mut self, tx: Transaction) {
@@ -15,12 +17,12 @@ impl Mempool {
     }
 
     pub fn tx_status(&self, id: &str) -> Option<TxStatus> {
-        let result = self.accepted_txs.iter().find(|i | i.id == id);
+        let result = self.accepted_txs.iter().find(|i| i.id == id);
         if result.is_some() {
-            return Some(TxStatus::Accpeted)
+            return Some(TxStatus::Accpeted);
         }
-        
-        Some(TxStatus::Dropped) 
+
+        Some(TxStatus::Dropped)
     }
 }
 
@@ -30,5 +32,5 @@ pub enum TxStatus {
     Rejected,
     Pending,
     Confirmed,
-    Dropped
+    Dropped,
 }

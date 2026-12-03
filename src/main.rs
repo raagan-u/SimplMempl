@@ -1,9 +1,15 @@
-use crate::{blockchain::Blockchain, mempool::Mempool, node::{Node, ValidatorPipeline}, primitives::PriorityQueue, transaction::Transaction};
+use crate::{
+    blockchain::Blockchain,
+    mempool::Mempool,
+    node::{Node, ValidatorPipeline},
+    primitives::PriorityQueue,
+    transaction::Transaction,
+};
 
-mod node;
-mod mempool;
-mod primitives;
 mod blockchain;
+mod mempool;
+mod node;
+mod primitives;
 mod transaction;
 
 fn main() {
@@ -17,12 +23,20 @@ fn main() {
     println!("[*] Node initialized and ready to accept transactions");
 
     println!("[+] creating intentional empty id tx expecting rejection");
-    let empty_tx = Transaction{ id: "".to_string(), fee: 0, weight: 0};
+    let empty_tx = Transaction {
+        id: "".to_string(),
+        fee: 0,
+        weight: 0,
+    };
     let submission_result = node.submit_tx(empty_tx);
     println!("submission result {:#?}", submission_result);
 
     println!("[+] creating non empty id tx expecting rejection");
-    let empty_tx = Transaction{ id: "tx1234".to_string(), fee: 0, weight: 0};
+    let empty_tx = Transaction {
+        id: "tx1234".to_string(),
+        fee: 0,
+        weight: 0,
+    };
     let submission_result = node.submit_tx(empty_tx.clone());
     println!("submission result {:#?}", submission_result);
 

@@ -6,7 +6,7 @@ use crate::{Mempool, Transaction, blockchain::Blockchain, mempool::TxStatus};
 pub struct Node {
     validator: ValidatorPipeline<Transaction>,
     mempool: Mempool,
-    blockchain: Blockchain
+    blockchain: Blockchain,
 }
 
 pub struct ValidatorPipeline<T> {
@@ -15,8 +15,10 @@ pub struct ValidatorPipeline<T> {
 
 impl Default for ValidatorPipeline<Transaction> {
     fn default() -> Self {
-        let tx_id_check = Box::new(| tx : &Transaction| !tx.id.is_empty());
-        ValidatorPipeline { validator_funcs: vec![tx_id_check] }
+        let tx_id_check = Box::new(|tx: &Transaction| !tx.id.is_empty());
+        ValidatorPipeline {
+            validator_funcs: vec![tx_id_check],
+        }
     }
 }
 
@@ -34,23 +36,31 @@ impl ValidatorPipeline<Transaction> {
 #[derive(Debug, Error)]
 pub enum NodeError {
     #[error("submitted tx is invalid: {0}")]
-    InvalidTxID(String)
+    InvalidTxID(String),
 }
 
 impl Node {
-    pub fn new(validator: ValidatorPipeline<Transaction>, mempool: Mempool, blockchain: Blockchain) -> Node {
-        Self { validator, mempool, blockchain }
+    pub fn new(
+        validator: ValidatorPipeline<Transaction>,
+        mempool: Mempool,
+        blockchain: Blockchain,
+    ) -> Node {
+        Self {
+            validator,
+            mempool,
+            blockchain,
+        }
     }
-    
+
     pub fn submit_tx(&mut self, tx: Transaction) -> Result<TxStatus, NodeError> {
         let result = self.validator.check_tx(&tx);
         match result {
             Ok(true) => {
                 self.mempool.submit_tx(tx);
-                return Ok(TxStatus::Accpeted)
-            },
+                return Ok(TxStatus::Accpeted);
+            }
             Ok(false) => return Ok(TxStatus::Rejected),
-            Err(e) => return Err(e)
+            Err(e) => return Err(e),
         }
     }
 
